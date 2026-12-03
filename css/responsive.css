@@ -77,7 +77,11 @@
     }
 
     .menu-toggle {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
         position: relative;
         z-index: 1001;
     }
@@ -129,7 +133,7 @@
 
 
   .menu-toggle {
-    display: block;
+    display: flex;
   }
 
   .hero {
