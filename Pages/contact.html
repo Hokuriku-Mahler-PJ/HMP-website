@@ -85,7 +85,7 @@
 
                     <div class="contact-text fade-in">
                         <p>
-                            北陸マーラープロジェクトに関するお問い合わせは、
+                            本演奏会についてのお問い合わせは、
                             下記の連絡先よりお願いいたします。
                         </p>
 
@@ -120,7 +120,9 @@
                         <span>01</span>
                         <div>
                             <h3>CONCERT</h3>
-                            <p>演奏会・公演内容に関するお問い合わせ</p>
+                            <a href="concert.html", class="hover-link">
+                                演奏会・公演内容に関する情報
+                            </a>
                         </div>
                     </div>
 
@@ -128,7 +130,9 @@
                         <span>02</span>
                         <div>
                             <h3>TICKET</h3>
-                            <p>チケット・ご来場に関するお問い合わせ</p>
+                            <a href="ticket.html", class="hover-link">
+                                チケット購入・予約に関する情報
+                            </a>
                         </div>
                     </div>
 
@@ -136,7 +140,9 @@
                         <span>03</span>
                         <div>
                             <h3>JOIN US</h3>
-                            <p>団員募集・参加に関するお問い合わせ</p>
+                            <a href="join.html", class="hover-link">
+                                団員募集・参加に関する情報
+                            </a>
                         </div>
                     </div>
 
@@ -144,7 +150,9 @@
                         <span>04</span>
                         <div>
                             <h3>OTHER</h3>
-                            <p>その他、プロジェクト全般に関するお問い合わせ</p>
+                            <a href="contact.html", class="hover-link">
+                                その他、プロジェクト全般に関する情報
+                            </a>
                         </div>
                     </div>
 
@@ -167,21 +175,36 @@
 
                 <div class="contact-details-content fade-in">
                     <p>
-                        お問い合わせは、下記メールアドレスまでお願いいたします。
+                        お問い合わせは、下記メールアドレスまたはInstagramのDMまでお願いいたします。
                     </p>
 
                     <!-- 実際のメールアドレスに変更してください -->
-                    <a href="mailto:HMP@example.com" class="contact-email">
-                        E-MAIL → HMP@example.com(仮)
+                    <a href="mailto:hmahlerp.management@gmail.com" class="contact-email">
+                        E-MAIL ✉️ : hmahlerp.management@gmail.com
                     </a>
 
                     <div class="contact-instagram">
+                        
                         <p>FOLLOW US ON INSTAGRAM</p>
+                        
                         <a href="https://www.instagram.com/hmp_1st/"
+                        class="contact-instagram-link"
                         target="_blank"
-                        rel="noopener noreferrer">
-                        @hmp_1st ↗
-                    </a>
+                        rel="noopener noreferrer"
+                        aria-label="HMP Instagram">
+                        
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5"
+                                    fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                <circle cx="12" cy="12" r="4"
+                                    fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                <circle cx="17.5" cy="6.5" r="1"
+                                    fill="currentColor"/>
+                            </svg>
+                            <span>@hmp_1st</span>
+                        </a>
+                    
+                    </div>
 
                     <p class="contact-note">
                         ※お問い合わせ内容によっては、返信までお時間をいただく場合がございます。
@@ -192,23 +215,7 @@
         </section>
 
 
-        <!-- BOTTOM -->
-        <section class="contact-bottom">
-            <div class="contact-container">
-                <p class="section-label">
-                    HOKURIKU MAHLER PROJECT
-                </p>
-
-                <h2>
-                    MUSIC<br>
-                    CONNECTS US.
-                </h2>
-
-                <a href="../index.html" class="text-link">
-                    BACK TO HOME →
-                </a>
-            </div>
-        </section>
+        
 
     </main>
 
@@ -217,22 +224,43 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="container">
+        <div class="footer-inner">
 
-            <a href="https://www.instagram.com/hmp_1st/" class="instagram-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="../index.html" class="button footer-home-link">
+                BACK TO HOME
+            </a>
+
+            <a href="https://www.instagram.com/hmp_1st/"
+               class="instagram-link"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <rect x="3" y="3" width="18" height="18" rx="5"
+                          fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="4"
+                            fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
                 </svg>
             </a>
-            
-            <a href="../index.html" class="logo">
-                HMP.
-                <span>HOKURIKU MAHLER PROJECT</span>
-            </a>
 
-            <p>© HOKURIKU MAHLER PROJECT</p>
+            <a href="../index.html" class="footer-logo">HMP.</a>
+
+            <p>HOKURIKU MAHLER PROJECT</p>
+
+            <div class="footer-links">
+                <a href="../index.html">HOME</a>
+                <a href="about.html">ABOUT</a>
+                <a href="concert.html">CONCERT</a>
+                <a href="ticket.html">TICKET</a>
+                <a href="join.html">JOIN US</a>
+                <a href="activity.html">ACTIVITY</a>
+                <a href="contact.html">CONTACT</a>
+                <a href="news.html">NEWS</a>
+            </div>
+
+            <small>© HOKURIKU MAHLER PROJECT</small>
+
         </div>
     </footer>
 

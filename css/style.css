@@ -1,200 +1,454 @@
+/* =========================================================
+   HMP WEBSITE — MAIN STYLESHEET
+   Theme: Dark Navy / Ivory / Gold
+   Layout and component rules are grouped by page.
+   ========================================================= */
 
-/* =========================
-   HMP BASE STYLE
-========================= */
-
+/* ---------------------------------------------------------
+   1. DESIGN TOKENS
+   --------------------------------------------------------- */
 :root {
-  --black: #101010;
-  --white: #f5f5f3;
-  --gray: #999999;
-  --line: #333333;
+    /* Brand palette: dark navy, layered blue, ivory and gold */
+    --navy: #0B1424;       /* Main background */
+    --navy-light: #14243A; /* Main section surface */
+    --navy-soft: #1D304A;  /* Cards and highlighted panels */
+    --ivory: #F4F1E8;      /* Primary text */
+    --white: #FFFFFF;
+    --gold: #C5A46D;       /* Accent */
+
+    /* Text and borders */
+    --text: #D7DEE8;       /* Body text */
+    --muted: #A5B1C2;      /* Secondary text */
+    --line: #34445C;
+    --line-dark: #455670;
+
+    /* Layout */
+    --content-width: 1200px;
+    --page-gutter: 8%;
+    --section-space: 120px;
+
+    /* Effects */
+    --transition: 0.3s ease;
 }
 
+/* ---------------------------------------------------------
+   2. RESET AND GLOBAL ELEMENTS
+   --------------------------------------------------------- */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--black);
-  color: var(--white);
-  font-family: "Noto Sans JP", sans-serif;
-  line-height: 1.8;
+    background: var(--navy);
+    color: var(--ivory);
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+}
+
+img {
+    max-width: 100%;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 .container {
-  width: 90%;
-  max-width: 1160px;
-  margin: auto;
+    width: 90%;
+    max-width: 1160px;
+    margin: 0 auto;
 }
 
-/* HEADER */
+.section-container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
 
+/* ---------------------------------------------------------
+   3. HEADER AND NAVIGATION
+   --------------------------------------------------------- */
 .header {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 10;
-  border-bottom: 1px solid #444;
+    position: relative;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 7%;
+    border-bottom: 1px solid var(--line);
+    background: var(--navy-light);
+    color: var(--ivory);
 }
 
 .nav {
-  min-height: 85px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 45px;
+    width: 100%;
 }
 
-.logo {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 3px;
+.logo,
+.header .logo {
+    color: var(--ivory);
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1;
+    text-decoration: none;
 }
 
 .logo span {
-  display: block;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: var(--gray);
+    display: block;
+    margin-top: 6px;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 2px;
 }
 
 .navigation {
-  display: flex;
-  gap: 28px;
-  font-size: 11px;
-  letter-spacing: 2px;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 90px 0 80px;
+    background: var(--navy-light);
+    color: var(--ivory);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
-.navigation a:hover {
-  color: var(--gray);
+.navigation.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.navigation-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    width: 80%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.navigation-inner a {
+    display: block;
+    color: var(--ivory);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.navigation-inner a:hover {
+    color: var(--gold);
 }
 
 .menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--ivory);
+    cursor: pointer;
 }
 
-/* HERO */
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 1px;
+    background: var(--ivory);
+}
 
+.menu-close {
+    position: absolute;
+    top: 30px;
+    right: 7%;
+    z-index: 10;
+    border: 0;
+    background: transparent;
+    color: var(--ivory);
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.navigation-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 7%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------
+   4. COMMON HERO AND PAGE HEADINGS
+   --------------------------------------------------------- */
 .hero {
-  min-height: 720px;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(circle at 75% 40%,
-    #555, #222 35%, #101010 75%);
+    display: flex;
+    align-items: center;
+    min-height: 720px;
+    background: radial-gradient(circle at 75% 40%, #263B5A, var(--navy) 72%);
+    color: var(--ivory);
 }
 
 .hero-content {
-  padding-top: 100px;
+    padding-top: 100px;
 }
 
 .eyebrow,
 .section-number {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: var(--gray);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
 }
 
 .hero h1 {
-  font-size: clamp(55px, 9vw, 110px);
-  line-height: 1;
-  letter-spacing: -5px;
-  margin: 30px 0;
+    margin: 30px 0;
+    color: var(--ivory);
+    font-size: clamp(55px, 9vw, 110px);
+    line-height: 1;
+    letter-spacing: -5px;
 }
 
 .hero-message {
-  font-size: 20px;
-  letter-spacing: 4px;
+    color: var(--text);
+    font-size: 20px;
+    letter-spacing: 4px;
 }
 
 .hero-buttons {
-  display: flex;
-  gap: 15px;
-  margin-top: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
 }
 
-/* BUTTON */
+.page-hero,
+.concert-page-hero,
+.join-page-hero,
+.activity-page-hero,
+.ticket-page-hero,
+.news-page-hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 65vh;
+    padding: 100px var(--page-gutter) 70px;
+    background: linear-gradient(135deg, #1D304A 0%, var(--navy) 78%);
+    color: var(--ivory);
+}
 
+.page-hero-content,
+.concert-page-hero-content,
+.join-page-hero-content,
+.activity-page-hero-content,
+.ticket-page-hero-content,
+.news-page-hero-content {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.page-hero-label {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+}
+
+.page-hero h1 {
+    margin: 0;
+    color: var(--ivory);
+    font-size: clamp(64px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+}
+
+.concert-page-hero h1,
+.join-page-hero h1,
+.activity-page-hero h1,
+.ticket-page-hero h1,
+.news-page-hero h1 {
+    margin: 30px 0;
+    color: var(--ivory);
+    font-size: clamp(55px, 10vw, 125px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+.concert-page-hero-content > p:last-child,
+.join-page-hero-content > p:last-child,
+.activity-page-hero-content > p:last-child,
+.ticket-page-hero-content > p:last-child,
+.news-page-hero-content > p:last-child {
+    font-size: 15px;
+    letter-spacing: 0.1em;
+}
+
+/* ---------------------------------------------------------
+   5. BUTTONS AND SHARED SECTIONS
+   --------------------------------------------------------- */
 .button {
-  display: inline-block;
-  padding: 13px 25px;
-  border: 1px solid white;
-  font-size: 11px;
-  letter-spacing: 2px;
-  transition: .3s;
+    display: inline-block;
+    padding: 13px 25px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+@media(max-width: 768px) {
+    .button {
+        margin-top: 24px;
+    }
 }
 
 .button:hover {
-  background: white;
-  color: black;
+    border-color: var(--ivory);
+    background: var(--ivory);
+    color: var(--navy);
 }
 
 .button-white {
-  background: white;
-  color: black;
+    border-color: var(--ivory);
+    background: transparent;
+    color: var(--ivory);
 }
 
-/* SECTIONS */
-
 .section {
-  padding: 100px 0;
-  border-bottom: 1px solid var(--line);
+    padding: 100px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-light,
+.section-dark {
+    padding: var(--section-space) 7%;
+    background: var(--navy-light);
+    color: var(--ivory);
+}
+
+.section-light {
+    background: var(--navy-light);
+}
+
+.section-dark {
+    background: var(--navy);
 }
 
 .section-title {
-  font-size: clamp(35px, 5vw, 60px);
-  letter-spacing: -2px;
-  line-height: 1.2;
-  margin-top: 12px;
+    margin-top: 12px;
+    color: var(--ivory);
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.2;
+    letter-spacing: -2px;
 }
 
 .section-subtitle {
-  color: var(--gray);
-  font-size: 12px;
-  margin-top: 8px;
-  margin-bottom: 40px;
+    margin-top: 8px;
+    margin-bottom: 40px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-/* NEWS */
+.section-label {
+    display: block;
+    margin-bottom: 30px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+}
 
+.section-heading {
+    margin: 0 0 40px;
+    color: var(--ivory);
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+}
+
+.section-light .section-number,
+.section-dark .section-number {
+    color: var(--gold);
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid currentColor;
+    color: var(--ivory);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+}
+
+/* ---------------------------------------------------------
+   6. HOME PAGE
+   --------------------------------------------------------- */
 .news-item {
-  display: flex;
-  gap: 35px;
-  padding: 25px 0;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
+    display: flex;
+    gap: 35px;
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
 }
 
 .news-item time {
-  color: var(--gray);
+    flex: 0 0 auto;
+    color: var(--muted);
 }
-
-/* CONCERT */
 
 .concert-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  margin-top: 35px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    margin-top: 35px;
 }
-
-/* CONCERT POSTER */
 
 .concert-visual {
     width: 100%;
@@ -209,277 +463,135 @@ a {
     object-fit: contain;
 }
 
-@media (max-width: 768px) {
-    .concert-visual {
-        max-width: 260px;
-    }
-}
-
 .concert-info h3 {
-  font-size: 28px;
-  margin-bottom: 25px;
+    margin-bottom: 25px;
+    font-size: 28px;
 }
 
 .concert-info p {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
 }
 
-/* ABOUT */
-
 .about-content {
-  max-width: 700px;
+    max-width: 700px;
 }
 
 .about-content h3 {
-  font-size: 35px;
-  line-height: 1.6;
-  margin-bottom: 25px;
+    margin-bottom: 25px;
+    color: var(--ivory);
+    font-size: 35px;
+    line-height: 1.6;
 }
 
 .about-content p {
-  color: #bbb;
-  font-size: 14px;
+    color: var(--text);
+    font-size: 14px;
 }
 
-/* JOIN */
-
 .join-section {
-  background: var(--white);
-  color: var(--black);
+    background: var(--navy-soft);
+    color: var(--ivory);
 }
 
 .join-section .section-number {
-  color: #777;
+    color: var(--gold);
 }
 
 .join-section p {
-  margin: 25px 0;
+    margin: 25px 0;
 }
-
-/* ACTIVITY */
 
 .activity-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
+
+/* ACTIVITY IMAGE CARDS */
 
 .activity-card {
-  min-height: 200px;
-  background: linear-gradient(135deg, #444, #191919);
-  display: flex;
-  align-items: end;
-  padding: 20px;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-/* FOOTER */
-
-.footer {
-  padding: 55px 0;
-  color: var(--gray);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.footer h2 {
-  font-size: 30px;
-  color: white;
-}
-
-
-/* =========================
-   ABOUT PAGE HEADER & MENU FIX
-========================= */
-
-/* Header */
-.header {
-    position: relative;
-    z-index: 1001;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 20px 7%;
-    background: #111;
-    color: #fff;
-    box-sizing: border-box;
-}
-
-.header .logo {
-    color: #fff;
-    font-size: 40px;
-    font-weight: 700;
-    text-decoration: none;
-    line-height: 1;
-}
-
-/* Menu button */
-.menu-toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 7px;
-    width: 42px;
-    height: 42px;
-    padding: 8px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 26px;
-    height: 1px;
-    background: #fff;
-}
-
-/* Navigation: hidden by default */
-.navigation {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: #fff;
-    color: #111;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transition: opacity 0.4s ease,
-                visibility 0.4s ease;
-}
-
-/* Open menu */
-.navigation.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.navigation-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    width: 80%;
-    max-width: 900px;
-}
-
-.navigation-inner a {
-    color: #111;
-    font-size: clamp(28px, 5vw, 54px);
-    font-weight: 600;
-    text-decoration: none;
-    letter-spacing: -0.04em;
-}
-
-.menu-close {
-    position: absolute;
-    top: 30px;
-    right: 7%;
-    border: none;
-    background: transparent;
-    color: #111;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.navigation-footer {
-    position: absolute;
-    bottom: 35px;
-    left: 7%;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-}
-
-
-/* =========================
-   ABOUT PAGE LAYOUT
-========================= */
-
-/* Page Hero */
-.page-hero {
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: 65vh;
-    padding: 100px 7% 70px;
-    box-sizing: border-box;
-    background: #111;
-    color: #fff;
+
+    min-height: 220px;
+    padding: 20px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--navy-soft);
+    color: var(--ivory);
 }
 
-.page-hero-content {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+/* IMAGE */
+
+.activity-card img {
+    position: absolute;
+    inset: 0;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+    object-position: center;
+
+    margin: 0 !important;
+    z-index: 0;
 }
 
-.page-hero-label {
-    display: block;
-    margin-bottom: 20px;
+/* DARK OVERLAY */
+
+.activity-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(11, 20, 36, 0.85),
+        rgba(11, 20, 36, 0.05)
+    );
+
+    z-index: 1;
+}
+
+/* TEXT */
+
+.activity-card span {
+    position: relative;
+    z-index: 2;
+
+    color: var(--ivory);
     font-size: 13px;
+    font-weight: 600;
     letter-spacing: 0.15em;
 }
 
-.page-hero h1 {
-    margin: 0;
-    font-size: clamp(64px, 12vw, 160px);
-    line-height: 0.9;
-    letter-spacing: -0.07em;
+/* HOVER */
+
+.activity-card img {
+    transition: transform 0.5s ease;
 }
 
-/* Common Sections */
-.section-light,
-.section-dark {
-    padding: 120px 7%;
-    box-sizing: border-box;
+.activity-card:hover img {
+    transform: scale(1.03);
 }
 
-.section-light {
-    background: #f5f5f3;
-    color: #111;
-}
 
-.section-dark {
-    background: #111;
-    color: #f5f5f3;
-}
-
-.section-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.section-label {
-    display: block;
-    margin-bottom: 30px;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-}
-
-.section-heading {
-    margin: 0 0 40px;
-    font-size: clamp(38px, 6vw, 76px);
-    line-height: 1.1;
-    letter-spacing: -0.05em;
-}
-
-/* Introduction */
+/* ---------------------------------------------------------
+   7. ABOUT PAGE
+   --------------------------------------------------------- */
 .about-introduction-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 70px;
     align-items: center;
+    gap: 70px;
 }
 
 .about-text {
@@ -498,17 +610,16 @@ a {
     object-fit: cover;
 }
 
-/* Philosophy */
 .philosophy-content {
     max-width: 850px;
 }
 
 .philosophy-content p {
+    color: var(--text);
     font-size: 17px;
     line-height: 2.2;
 }
 
-/* Activities */
 .activities-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -524,19 +635,20 @@ a {
 
 .activity-item h3 {
     margin: 22px 0 12px;
+    color: var(--ivory);
     font-size: 22px;
 }
 
 .activity-item p {
+    color: var(--text);
     font-size: 14px;
     line-height: 2;
 }
 
-/* Bottom Message */
 .about-bottom {
     padding: 150px 7%;
-    background: #f5f5f3;
-    color: #111;
+    background: var(--navy-soft);
+    color: var(--ivory);
     text-align: center;
 }
 
@@ -547,72 +659,34 @@ a {
 }
 
 .about-bottom p {
+    color: var(--text);
     font-size: 15px;
     line-height: 2;
 }
 
-.text-link {
-    display: inline-block;
-    margin-top: 25px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid currentColor;
-    color: inherit;
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 0.1em;
-}
-
-
-
-/* =========================
-   CONCERT PAGE
-========================= */
-
-.concert-page-hero {
-    min-height: 65vh;
-    background: #101010;
-    color: #f5f5f3;
-    display: flex;
-    align-items: flex-end;
-    padding: 100px 8%;
-}
-
-.concert-page-hero h1 {
-    font-size: clamp(55px, 9vw, 115px);
-    line-height: 0.95;
-    letter-spacing: -0.06em;
-    margin: 30px 0;
-}
-
-.concert-page-hero-content > p:last-child {
-    font-size: 15px;
-    letter-spacing: 0.1em;
-}
-
+/* ---------------------------------------------------------
+   8. CONCERT PAGE
+   --------------------------------------------------------- */
 .concert-container {
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
 }
 
 .concert-upcoming,
-.concert-past {
-    padding: 120px 8%;
-    background: #f5f5f3;
-    color: #101010;
-}
-
+.concert-past,
 .concert-program,
 .concert-bottom {
-    padding: 120px 8%;
-    background: #101010;
-    color: #f5f5f3;
+    padding: var(--section-space) var(--page-gutter);
+    background: var(--navy-light);
+    color: var(--ivory);
 }
 
 .concert-heading {
+    margin-bottom: 55px;
+    color: var(--ivory);
     font-size: clamp(45px, 6vw, 76px);
     line-height: 0.95;
     letter-spacing: -0.05em;
-    margin-bottom: 55px;
 }
 
 .concert-main-image {
@@ -632,22 +706,24 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 60px;
     padding-bottom: 50px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .concert-category {
+    margin-bottom: 20px;
+    color: var(--gold);
     font-size: 11px;
     letter-spacing: 0.15em;
-    margin-bottom: 20px;
 }
 
 .concert-title-area h3 {
+    color: var(--ivory);
     font-size: clamp(32px, 5vw, 58px);
     line-height: 1.05;
 }
 
 .concert-information {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line-dark);
 }
 
 .concert-data {
@@ -655,13 +731,13 @@ a {
     grid-template-columns: 130px 1fr;
     gap: 15px;
     padding: 18px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .concert-data span {
+    color: var(--muted);
     font-size: 10px;
     letter-spacing: 0.12em;
-    color: #777;
 }
 
 .concert-data p {
@@ -671,6 +747,7 @@ a {
 .concert-description {
     max-width: 700px;
     margin-top: 40px;
+    color: var(--text);
     font-size: 14px;
     line-height: 2.2;
 }
@@ -681,14 +758,13 @@ a {
 
 .concert-link {
     display: inline-flex;
-    gap: 40px;
     align-items: center;
+    gap: 40px;
     padding: 16px 0;
-    border-bottom: 1px solid currentColor;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 12px;
     letter-spacing: 0.12em;
-    text-decoration: none;
-    color: inherit;
 }
 
 .concert-link span {
@@ -696,38 +772,39 @@ a {
 }
 
 .program-list {
-    border-top: 1px solid #555;
+    border-top: 1px solid var(--line);
 }
 
 .program-item {
     display: flex;
-    gap: 45px;
     align-items: flex-start;
+    gap: 45px;
     padding: 35px 0;
-    border-bottom: 1px solid #555;
+    border-bottom: 1px solid var(--line);
 }
 
 .program-item > span {
+    color: var(--muted);
     font-size: 13px;
-    color: #999;
 }
 
 .program-item h3 {
+    color: var(--ivory);
     font-size: 24px;
     font-weight: 500;
 }
 
 .program-item p {
     margin-top: 8px;
+    color: var(--muted);
     font-size: 12px;
-    color: #999;
     letter-spacing: 0.1em;
 }
 
 .program-note {
     margin-top: 25px;
+    color: var(--muted);
     font-size: 11px;
-    color: #999;
 }
 
 .past-concert-grid {
@@ -737,10 +814,10 @@ a {
 }
 
 .past-concert-card img {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    display: block;
 }
 
 .past-concert-info {
@@ -748,85 +825,58 @@ a {
 }
 
 .past-concert-info > span {
+    color: var(--muted);
     font-size: 11px;
-    color: #777;
 }
 
 .past-concert-info h3 {
-    font-size: 20px;
     margin: 10px 0;
+    font-size: 20px;
 }
 
 .past-concert-info p {
+    color: var(--text);
     font-size: 13px;
-    color: #666;
     line-height: 1.8;
 }
 
 .concert-bottom > p:not(.section-label) {
+    color: var(--text);
     font-size: 14px;
     line-height: 2;
 }
 
-
-
-/* =========================
-   JOIN PAGE
-========================= */
-
+/* ---------------------------------------------------------
+   9. JOIN PAGE
+   --------------------------------------------------------- */
 .join-container {
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
-}
-
-.join-page-hero {
-    min-height: 65vh;
-    background: #101010;
-    color: #f5f5f3;
-    display: flex;
-    align-items: flex-end;
-    padding: 100px 8%;
-}
-
-.join-page-hero h1 {
-    font-size: clamp(60px, 10vw, 125px);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    margin: 30px 0;
-}
-
-.join-page-hero-content > p:last-child {
-    font-size: 15px;
-    letter-spacing: 0.1em;
 }
 
 .join-message,
 .join-conditions,
-.join-application {
-    background: #f5f5f3;
-    color: #101010;
-    padding: 120px 8%;
-}
-
+.join-application,
 .join-recruitment,
 .join-flow {
-    background: #101010;
-    color: #f5f5f3;
-    padding: 120px 8%;
+    padding: var(--section-space) var(--page-gutter);
+    background: var(--navy-light);
+    color: var(--ivory);
 }
 
 .join-heading {
+    margin-bottom: 55px;
+    color: var(--ivory);
     font-size: clamp(45px, 6vw, 76px);
     line-height: 0.95;
     letter-spacing: -0.05em;
-    margin-bottom: 55px;
 }
 
 .join-message-content {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
-    gap: 70px;
     align-items: center;
+    gap: 70px;
 }
 
 .join-message-text {
@@ -847,13 +897,15 @@ a {
 
 .join-description {
     max-width: 650px;
+    margin-bottom: 50px;
+    color: var(--text);
     font-size: 14px;
     line-height: 2.1;
-    margin-bottom: 50px;
 }
 
-.recruitment-list {
-    border-top: 1px solid #555;
+.recruitment-list,
+.join-steps {
+    border-top: 1px solid var(--line-dark);
 }
 
 .recruitment-item {
@@ -862,11 +914,11 @@ a {
     align-items: center;
     gap: 20px;
     padding: 27px 0;
-    border-bottom: 1px solid #555;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .recruitment-item > span:first-child {
-    color: #999;
+    color: var(--muted);
     font-size: 12px;
 }
 
@@ -876,19 +928,19 @@ a {
 }
 
 .recruitment-status {
+    color: var(--gold);
     font-size: 11px;
     text-align: right;
-    color: #ccc;
 }
 
 .recruitment-note {
     margin-top: 20px;
-    color: #999;
+    color: var(--muted);
     font-size: 11px;
 }
 
 .conditions-list {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line-dark);
 }
 
 .condition-item {
@@ -896,49 +948,45 @@ a {
     grid-template-columns: 80px 1fr;
     gap: 25px;
     padding: 30px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .condition-item > span {
-    color: #888;
+    color: var(--muted);
     font-size: 12px;
 }
 
 .condition-item h3 {
-    font-size: 19px;
     margin-bottom: 10px;
+    font-size: 19px;
 }
 
 .condition-item p {
+    color: var(--text);
     font-size: 14px;
     line-height: 1.9;
-    color: #555;
-}
-
-.join-steps {
-    border-top: 1px solid #555;
 }
 
 .join-step {
     padding: 35px 0;
-    border-bottom: 1px solid #555;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .join-step > span {
-    color: #999;
+    color: var(--gold);
     font-size: 11px;
     letter-spacing: 0.15em;
 }
 
 .join-step h3 {
-    font-size: 25px;
     margin: 12px 0;
+    font-size: 25px;
     letter-spacing: 0.05em;
 }
 
 .join-step p {
+    color: var(--text);
     font-size: 14px;
-    color: #ccc;
 }
 
 .join-application-link {
@@ -947,7 +995,8 @@ a {
     justify-content: space-between;
     gap: 80px;
     padding: 18px 0;
-    border-bottom: 1px solid #101010;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 13px;
     letter-spacing: 0.15em;
 }
@@ -956,66 +1005,38 @@ a {
     font-size: 20px;
 }
 
-
-/* =========================
-   ACTIVITY PAGE
-========================= */
-
+/* ---------------------------------------------------------
+   10. ACTIVITY PAGE
+   --------------------------------------------------------- */
 .activity-container {
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
-}
-
-.activity-page-hero {
-    min-height: 65vh;
-    background: #101010;
-    color: #f5f5f3;
-    display: flex;
-    align-items: flex-end;
-    padding: 100px 8%;
-}
-
-.activity-page-hero h1 {
-    font-size: clamp(60px, 10vw, 125px);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    margin: 30px 0;
-}
-
-.activity-page-hero-content > p:last-child {
-    font-size: 15px;
-    letter-spacing: 0.1em;
 }
 
 .activity-intro,
 .activity-gallery,
-.activity-archive {
-    background: #f5f5f3;
-    color: #101010;
-    padding: 120px 8%;
-}
-
+.activity-archive,
 .activity-days,
 .activity-bottom {
-    background: #101010;
-    color: #f5f5f3;
-    padding: 120px 8%;
+    padding: var(--section-space) var(--page-gutter);
+    background: var(--navy-light);
+    color: var(--ivory);
 }
 
 .activity-heading {
+    margin-bottom: 55px;
+    color: var(--ivory);
     font-size: clamp(45px, 6vw, 76px);
     line-height: 0.95;
     letter-spacing: -0.05em;
-    margin-bottom: 55px;
 }
 
 .activity-intro-content {
     max-width: 700px;
+    color: var(--text);
     font-size: 14px;
     line-height: 2.2;
 }
-
-/* PHOTO GRID */
 
 .activity-photo-grid {
     display: grid;
@@ -1028,10 +1049,10 @@ a {
 }
 
 .activity-photo-item img {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    display: block;
     transition: transform 0.6s ease;
 }
 
@@ -1044,29 +1065,27 @@ a {
 }
 
 .activity-photo-caption span {
+    color: var(--muted);
     font-size: 10px;
     letter-spacing: 0.15em;
-    color: #777;
 }
 
 .activity-photo-caption h3 {
-    font-size: 22px;
     margin: 8px 0;
+    font-size: 22px;
     letter-spacing: 0.05em;
 }
 
 .activity-photo-caption p {
+    color: var(--text);
     font-size: 13px;
-    color: #666;
 }
-
-/* DAILY ACTIVITIES */
 
 .activity-days-content {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 70px;
     align-items: center;
+    gap: 70px;
 }
 
 .activity-days-image img {
@@ -1077,42 +1096,40 @@ a {
 }
 
 .activity-days-text h3 {
+    margin-bottom: 30px;
     font-size: clamp(30px, 4vw, 48px);
     line-height: 1.1;
-    margin-bottom: 30px;
 }
 
 .activity-days-text p {
+    color: var(--text);
     font-size: 14px;
     line-height: 2.2;
-    color: #ccc;
 }
 
-/* ARCHIVE */
-
 .activity-archive-list {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line-dark);
 }
 
 .activity-archive-item {
     display: grid;
     grid-template-columns: 100px 1fr 30px;
-    gap: 20px;
     align-items: center;
+    gap: 20px;
     padding: 28px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--ivory);
     text-decoration: none;
-    color: #101010;
-    transition: opacity 0.3s;
+    transition: opacity var(--transition);
 }
 
 .activity-archive-item:hover {
-    opacity: 0.5;
+    opacity: 0.6;
 }
 
 .activity-archive-item span {
+    color: var(--muted);
     font-size: 12px;
-    color: #777;
 }
 
 .activity-archive-item p {
@@ -1121,14 +1138,13 @@ a {
 }
 
 .activity-archive-note {
-    font-size: 11px;
-    color: #777;
     margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
-/* BOTTOM */
-
 .activity-bottom > p:not(.section-label) {
+    color: var(--text);
     font-size: 14px;
     line-height: 2;
 }
@@ -1137,162 +1153,116 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 50px;
-    padding: 18px 0;
     margin-top: 35px;
-    border-bottom: 1px solid #fff;
-    color: #fff;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 12px;
     letter-spacing: 0.12em;
 }
 
-
-/* =========================
-   TICKET PAGE
-========================= */
-
+/* ---------------------------------------------------------
+   11. TICKET PAGE
+   --------------------------------------------------------- */
 .ticket-container {
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
-}
-
-.ticket-page-hero {
-    min-height: 65vh;
-    background: #101010;
-    color: #f5f5f3;
-    display: flex;
-    align-items: flex-end;
-    padding: 100px 8%;
-}
-
-.ticket-page-hero h1 {
-    font-size: clamp(60px, 10vw, 125px);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    margin: 30px 0;
-}
-
-.ticket-page-hero-content > p:last-child {
-    font-size: 15px;
-    letter-spacing: 0.1em;
 }
 
 .ticket-upcoming,
 .ticket-purchase,
-.ticket-notes {
-    background: #f5f5f3;
-    color: #101010;
-    padding: 120px 8%;
-}
-
+.ticket-notes,
 .ticket-price,
 .ticket-buy,
 .ticket-bottom {
-    background: #101010;
-    color: #f5f5f3;
-    padding: 120px 8%;
+    padding: var(--section-space) var(--page-gutter);
+    background: var(--navy-light);
+    color: var(--ivory);
 }
 
 .ticket-heading {
+    margin-bottom: 55px;
+    color: var(--ivory);
     font-size: clamp(45px, 6vw, 76px);
     line-height: 0.95;
     letter-spacing: -0.05em;
-    margin-bottom: 55px;
 }
 
-/* =========================
-   TICKET POSTER IMAGE FIX
-========================= */
-
+/* Keep portrait posters at their natural aspect ratio. */
 .ticket-main-image {
     width: 100%;
     max-width: 350px;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    margin: 0 auto;
-    overflow: visible !important;
-
+    height: auto;
+    margin: 0 auto 55px;
+    overflow: visible;
 }
 
 .ticket-main-image img {
     display: block;
     width: 100%;
-    height: auto !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    aspect-ratio: auto !important;
-}
-
-/* CONCERT INFORMATION */
-
-.ticket-main-image {
-    margin-bottom: 55px;
-}
-
-.ticket-main-image img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
 }
 
 .ticket-category {
+    margin-bottom: 15px;
+    color: var(--gold);
     font-size: 11px;
     letter-spacing: 0.15em;
-    margin-bottom: 15px;
 }
 
 .ticket-event-info h3 {
+    margin-bottom: 45px;
     font-size: clamp(35px, 5vw, 58px);
     line-height: 1.05;
-    margin-bottom: 45px;
 }
 
 .ticket-event-data {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line-dark);
 }
 
 .ticket-event-data > div {
     padding: 22px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .ticket-event-data span {
+    color: var(--muted);
     font-size: 10px;
     letter-spacing: 0.15em;
-    color: #777;
 }
 
 .ticket-event-data p {
-    font-size: 15px;
     margin-top: 8px;
+    font-size: 15px;
 }
 
-/* PRICE */
-
 .ticket-price-list {
-    border-top: 1px solid #555;
+    border-top: 1px solid var(--line-dark);
 }
 
 .ticket-price-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
     padding: 35px 0;
-    border-bottom: 1px solid #555;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .ticket-price-item span {
+    color: var(--muted);
     font-size: 10px;
-    color: #999;
     letter-spacing: 0.15em;
 }
 
 .ticket-price-item h3 {
-    font-size: 22px;
     margin-top: 8px;
+    font-size: 22px;
 }
 
 .ticket-price-item > p {
@@ -1300,51 +1270,50 @@ a {
     letter-spacing: -0.04em;
 }
 
-.ticket-price-note {
+.ticket-price-note,
+.ticket-buy-note {
     margin-top: 25px;
-    color: #999;
+    color: var(--muted);
     font-size: 11px;
 }
 
-/* PURCHASE */
-
 .ticket-purchase-content {
     max-width: 850px;
+    color: var(--text);
     font-size: 14px;
     line-height: 2.2;
 }
 
 .purchase-steps {
     margin-top: 55px;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line-dark);
 }
 
 .purchase-step {
     padding: 30px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .purchase-step span {
+    color: var(--muted);
     font-size: 10px;
-    color: #777;
     letter-spacing: 0.15em;
 }
 
 .purchase-step h3 {
-    font-size: 22px;
     margin: 10px 0;
+    font-size: 22px;
 }
 
 .purchase-step p {
+    color: var(--text);
     font-size: 13px;
-    color: #666;
 }
 
-/* BUY BUTTON */
-
 .ticket-buy-description {
-    font-size: 14px;
     margin-bottom: 35px;
+    color: var(--text);
+    font-size: 14px;
 }
 
 .ticket-buy-button {
@@ -1353,32 +1322,26 @@ a {
     justify-content: space-between;
     gap: 70px;
     padding: 20px 25px;
-    border: 1px solid #f5f5f3;
-    color: #f5f5f3;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--navy);
     font-size: 12px;
     letter-spacing: 0.12em;
-    transition: 0.3s;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .ticket-buy-button:hover {
-    background: #f5f5f3;
-    color: #101010;
+    border-color: var(--ivory);
+    background: var(--ivory);
+    color: var(--navy);
 }
 
 .ticket-buy-button span {
     font-size: 20px;
 }
 
-.ticket-buy-note {
-    margin-top: 20px;
-    font-size: 11px;
-    color: #999;
-}
-
-/* NOTES */
-
 .ticket-notes-list {
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--line-dark);
 }
 
 .ticket-note-item {
@@ -1386,106 +1349,76 @@ a {
     grid-template-columns: 70px 1fr;
     gap: 25px;
     padding: 30px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .ticket-note-item > span {
+    color: var(--muted);
     font-size: 12px;
-    color: #888;
 }
 
 .ticket-note-item h3 {
-    font-size: 19px;
     margin-bottom: 10px;
+    font-size: 19px;
 }
 
 .ticket-note-item p {
+    color: var(--text);
     font-size: 13px;
-    color: #555;
     line-height: 2;
 }
 
 .ticket-note-disclaimer {
     margin-top: 20px;
+    color: var(--muted);
     font-size: 11px;
-    color: #777;
 }
 
-/* BOTTOM */
-
 .ticket-bottom > p:not(.section-label) {
+    color: var(--text);
     font-size: 14px;
     line-height: 2;
 }
 
 .ticket-text-link {
     display: inline-flex;
-    gap: 40px;
     align-items: center;
-    padding: 18px 0;
+    gap: 40px;
     margin-top: 30px;
-    border-bottom: 1px solid #fff;
-    color: #fff;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 12px;
     letter-spacing: 0.12em;
 }
 
-
-/* =========================
-   NEWS PAGE
-========================= */
-
+/* ---------------------------------------------------------
+   12. NEWS PAGE
+   --------------------------------------------------------- */
 .news-container {
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
 }
 
-.news-page-hero {
-    min-height: 65vh;
-    background: #101010;
-    color: #f5f5f3;
-    display: flex;
-    align-items: flex-end;
-    padding: 100px 8%;
-}
-
-.news-page-hero h1 {
-    font-size: clamp(60px, 10vw, 125px);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    margin: 30px 0;
-}
-
-.news-page-hero-content > p:last-child {
-    font-size: 15px;
-    letter-spacing: 0.1em;
-}
-
 .news-latest,
-.news-archive {
-    background: #f5f5f3;
-    color: #101010;
-    padding: 120px 8%;
-}
-
+.news-archive,
 .news-categories,
 .news-bottom {
-    background: #101010;
-    color: #f5f5f3;
-    padding: 120px 8%;
+    padding: var(--section-space) var(--page-gutter);
+    background: var(--navy-light);
+    color: var(--ivory);
 }
 
 .news-heading {
+    margin-bottom: 55px;
+    color: var(--ivory);
     font-size: clamp(45px, 6vw, 76px);
     line-height: 0.95;
     letter-spacing: -0.05em;
-    margin-bottom: 55px;
 }
 
-/* NEWS LIST */
-
 .news-list {
-    border-top: 1px solid #bbb;
+    border-top: 1px solid var(--line-dark);
 }
 
 .news-list-item {
@@ -1493,7 +1426,7 @@ a {
     grid-template-columns: 220px 1fr;
     gap: 45px;
     padding: 35px 0;
-    border-bottom: 1px solid #bbb;
+    border-bottom: 1px solid var(--line-dark);
 }
 
 .news-meta {
@@ -1504,29 +1437,30 @@ a {
 }
 
 .news-meta time {
+    color: var(--muted);
     font-size: 12px;
-    color: #777;
     letter-spacing: 0.08em;
 }
 
 .news-category {
     display: inline-block;
     padding: 5px 10px;
-    border: 1px solid #999;
+    border: 1px solid var(--gold);
+    color: var(--gold);
     font-size: 9px;
     letter-spacing: 0.12em;
 }
 
 .news-item-content h3 {
+    margin-bottom: 15px;
     font-size: 22px;
     font-weight: 500;
-    margin-bottom: 15px;
 }
 
 .news-item-content > p {
+    color: var(--text);
     font-size: 13px;
     line-height: 2;
-    color: #555;
 }
 
 .news-read-more {
@@ -1535,7 +1469,8 @@ a {
     gap: 25px;
     margin-top: 22px;
     padding-bottom: 7px;
-    border-bottom: 1px solid #101010;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 10px;
     letter-spacing: 0.12em;
 }
@@ -1544,50 +1479,50 @@ a {
     font-size: 15px;
 }
 
-.news-placeholder-note {
+.news-placeholder-note,
+.news-archive-note {
     margin-top: 20px;
+    color: var(--muted);
     font-size: 11px;
-    color: #777;
 }
-
-/* CATEGORY GRID */
 
 .news-category-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid #555;
-    border-left: 1px solid #555;
+    border-top: 1px solid var(--line-dark);
+    border-left: 1px solid var(--line-dark);
 }
 
 .news-category-card {
     position: relative;
     min-height: 210px;
     padding: 30px;
-    border-right: 1px solid #555;
-    border-bottom: 1px solid #555;
-    color: #f5f5f3;
-    transition: background 0.3s, color 0.3s;
+    border-right: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    background: var(--navy-soft);
+    color: var(--ivory);
+    transition: background var(--transition), color var(--transition);
 }
 
 .news-category-card:hover {
-    background: #f5f5f3;
-    color: #101010;
+    background: var(--gold);
+    color: var(--navy);
 }
 
 .news-category-card > span:first-child {
+    color: var(--gold);
     font-size: 11px;
-    color: #999;
 }
 
 .news-category-card h3 {
-    font-size: clamp(22px, 3vw, 34px);
     margin-top: 35px;
+    font-size: clamp(22px, 3vw, 34px);
     letter-spacing: 0.04em;
 }
 
 .news-category-card p {
-    font-size: 12px;
     margin-top: 8px;
+    font-size: 12px;
 }
 
 .news-category-card .category-arrow {
@@ -1597,30 +1532,28 @@ a {
     font-size: 20px;
 }
 
-/* ARCHIVE */
-
 .news-archive-list {
-    border-top: 1px solid #bbb;
+    border-top: 1px solid var(--line-dark);
 }
 
 .news-archive-item {
     display: grid;
     grid-template-columns: 100px 1fr 30px;
-    gap: 20px;
     align-items: center;
+    gap: 20px;
     padding: 28px 0;
-    border-bottom: 1px solid #bbb;
-    color: #101010;
-    transition: opacity 0.3s;
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--ivory);
+    transition: opacity var(--transition);
 }
 
 .news-archive-item:hover {
-    opacity: 0.5;
+    opacity: 0.6;
 }
 
 .news-archive-item span {
+    color: var(--muted);
     font-size: 12px;
-    color: #777;
 }
 
 .news-archive-item p {
@@ -1628,15 +1561,8 @@ a {
     letter-spacing: 0.05em;
 }
 
-.news-archive-note {
-    margin-top: 20px;
-    color: #777;
-    font-size: 11px;
-}
-
-/* BOTTOM */
-
 .news-bottom > p:not(.section-label) {
+    color: var(--text);
     font-size: 14px;
     line-height: 2;
 }
@@ -1647,155 +1573,41 @@ a {
     gap: 50px;
     margin-top: 35px;
     padding: 18px 0;
-    border-bottom: 1px solid #fff;
-    color: #fff;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 12px;
     letter-spacing: 0.12em;
 }
 
-
-/* =========================
-   NAVIGATION MENU FIX
-========================= */
-
-/* メニュー全体 */
-.navigation {
-    justify-content: center;
-    align-items: center;
-    padding: 90px 0 80px;
-    box-sizing: border-box;
-    overflow-y: auto;
-}
-
-/* メニュー項目 */
-.navigation-inner {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 12px;
-    width: 80%;
-    max-width: 900px;
-    margin: auto;
-}
-
-/* メニューの文字 */
-.navigation-inner a {
-    display: block;
-    font-size: 28px;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    padding: 2px 0;
-}
-
-/* CLOSEボタン */
-.menu-close {
-    position: absolute;
-    top: 30px;
-    right: 7%;
-    z-index: 10;
-}
-
-/* フッター */
-.navigation-footer {
-    position: absolute;
-    bottom: 25px;
-    left: 7%;
-    margin: 0;
-    line-height: 1.2;
-}
-
-/* スマートフォン */
-@media (max-width: 768px) {
-    .navigation {
-        padding: 90px 0 75px;
-    }
-
-    .navigation-inner {
-        width: 84%;
-        gap: 14px;
-    }
-
-    .navigation-inner a {
-        font-size: clamp(28px, 8vw, 40px);
-        line-height: 1.1;
-    }
-
-    .navigation-footer {
-        bottom: 18px;
-        font-size: 9px;
-    }
-}
-
-
-/* =========================
-   COMMON MENU DESIGN
-   Match main page typography
-========================= */
-
-.navigation-inner {
-    width: 80%;
-    max-width: 900px;
-    gap: 20px;
-}
-
-.navigation-inner a {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 2px;
-    text-decoration: none;
-}
-
-.navigation-footer {
-    font-size: 8px;
-    letter-spacing: 2px;
-    line-height: 1.4;
-}
-
-.menu-close {
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-@media (max-width: 768px) {
-    .navigation-inner {
-        gap: 18px;
-    }
-
-    .navigation-inner a {
-        font-size: 20px;
-    }
-}
-
-/* INSTAGRAM */
-
+/* ---------------------------------------------------------
+   13. CONTACT AND SOCIAL LINKS
+   --------------------------------------------------------- */
 .contact-instagram {
     margin: 45px 0;
 }
 
 .contact-instagram p {
+    margin-bottom: 12px;
+    color: var(--muted);
     font-size: 11px;
     letter-spacing: 0.15em;
-    color: #777;
-    margin-bottom: 12px;
 }
 
 .contact-instagram a {
     display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    border-bottom: 1px solid #101010;
-    padding-bottom: 8px;
-    transition: opacity 0.3s;
+    transition: opacity var(--transition);
 }
 
-.contact-instagram a:hover {
-    opacity: 0.5;
+.contact-instagram a:hover,
+.instagram-link:hover {
+    opacity: 0.6;
 }
-
-/* INSTAGRAM ICON */
 
 .instagram-link {
     display: inline-flex;
@@ -1804,7 +1616,7 @@ a {
     width: 48px;
     height: 48px;
     color: currentColor;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--transition);
 }
 
 .instagram-link svg {
@@ -1812,6 +1624,685 @@ a {
     height: 44px;
 }
 
-.instagram-link:hover {
-    opacity: 0.5;
+/* ---------------------------------------------------------
+   14. FOOTER
+   --------------------------------------------------------- */
+.footer {
+    padding: 55px 0;
+    background: var(--navy);
+    color: #D5DCE7;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.footer h2 {
+    color: var(--ivory);
+    font-size: 30px;
+}
+
+.footer a {
+    transition: color var(--transition);
+}
+
+.footer a:hover {
+    color: var(--gold);
+}
+
+/* ---------------------------------------------------------
+   15. SELECTION AND ACCESSIBILITY
+   --------------------------------------------------------- */
+::selection {
+    background: var(--gold);
+    color: var(--white);
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   16. TABLET AND MOBILE LAYOUTS
+   --------------------------------------------------------- */
+@media (max-width: 900px) {
+    :root {
+        --section-space: 90px;
+        --page-gutter: 6%;
+    }
+
+    .about-introduction-grid,
+    .join-message-content,
+    .activity-days-content {
+        gap: 40px;
+    }
+
+    .news-list-item {
+        grid-template-columns: 170px 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-space: 72px;
+        --page-gutter: 6%;
+    }
+
+    .header {
+        padding: 16px 6%;
+    }
+
+    .logo,
+    .header .logo {
+        font-size: 32px;
+    }
+
+    .navigation {
+        padding: 90px 0 75px;
+    }
+
+    .navigation-inner {
+        width: 84%;
+        gap: 18px;
+    }
+
+    .navigation-inner a {
+        font-size: clamp(20px, 6vw, 28px);
+        line-height: 1.25;
+    }
+
+    .navigation-footer {
+        bottom: 18px;
+        font-size: 9px;
+    }
+
+    .menu-close {
+        top: 24px;
+        right: 6%;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .hero-content {
+        padding-top: 70px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 13vw, 82px);
+        letter-spacing: -3px;
+    }
+
+    .hero-message {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .page-hero,
+    .concert-page-hero,
+    .join-page-hero,
+    .activity-page-hero,
+    .ticket-page-hero,
+    .news-page-hero {
+        min-height: 52vh;
+        padding-top: 80px;
+        padding-bottom: 55px;
+    }
+
+    .page-hero h1,
+    .concert-page-hero h1,
+    .join-page-hero h1,
+    .activity-page-hero h1,
+    .ticket-page-hero h1,
+    .news-page-hero h1 {
+        font-size: clamp(48px, 13vw, 90px);
+        overflow-wrap: anywhere;
+    }
+
+    .section,
+    .section-light,
+    .section-dark {
+        padding-top: var(--section-space);
+        padding-bottom: var(--section-space);
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .button {
+        padding: 12px 18px;
+    }
+
+    .news-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .concert-content,
+    .about-introduction-grid,
+    .activities-grid,
+    .concert-detail,
+    .past-concert-grid,
+    .join-message-content,
+    .activity-days-content,
+    .activity-photo-grid,
+    .news-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .concert-content,
+    .about-introduction-grid,
+    .join-message-content,
+    .activity-days-content {
+        gap: 35px;
+    }
+
+    .concert-visual {
+        max-width: 260px;
+    }
+
+    .about-image img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .activity-item h3 {
+        font-size: 19px;
+    }
+
+    .concert-data {
+        grid-template-columns: 100px 1fr;
+    }
+
+    .program-item {
+        gap: 22px;
+    }
+
+    .recruitment-item {
+        grid-template-columns: 48px 1fr;
+        gap: 12px;
+    }
+
+    .recruitment-status {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .condition-item,
+    .ticket-note-item {
+        grid-template-columns: 60px 1fr;
+        gap: 15px;
+    }
+
+    .activity-photo-grid {
+        gap: 40px;
+    }
+
+    .activity-archive-item,
+    .news-archive-item {
+        grid-template-columns: 82px 1fr 20px;
+        gap: 12px;
+    }
+
+    .news-list-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .news-meta {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .news-category-card {
+        min-height: 180px;
+    }
+
+    .ticket-event-data {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-price-item {
+        align-items: flex-start;
+    }
+
+    .ticket-price-item > p {
+        font-size: 32px;
+    }
+
+    .ticket-buy-button {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .footer {
+        padding: 45px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 14vw, 64px);
+    }
+
+    .hero-message {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .program-item {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ticket-main-image {
+        max-width: min(100%, 320px);
+    }
+
+    .ticket-price-item {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .join-application-link,
+    .concert-link,
+    .activity-link,
+    .ticket-text-link,
+    .news-bottom-link {
+        gap: 20px;
+    }
+}
+
+/* =================================
+   FOOTER SPACING FIX
+================================= */
+
+.footer {
+    padding-left: clamp(24px, 7vw, 100px) !important;
+    padding-right: clamp(24px, 7vw, 100px) !important;
+}
+
+.footer-inner {
+    width: 100%;
+    max-width: var(--content-width, 1200px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =================================
+   FLOATING BACK TO HOME BUTTON
+================================= */
+
+.footer .footer-home-link {
+    position: fixed !important;
+
+    right: 28px;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+
+    background: rgba(23, 36, 58, 0.72) !important;
+    color: #F7F6F2 !important;
+
+    border: 1px solid rgba(197, 164, 109, 0.7) !important;
+    border-radius: 50px;
+
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+
+.footer .footer-home-link:hover {
+    background: rgba(197, 164, 109, 0.9) !important;
+    color: #17243A !important;
+
+    transform: translateY(-3px);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .footer .footer-home-link {
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+
+        padding: 12px 18px;
+        font-size: 11px;
+    }
+}
+
+
+
+/* =========================================
+   IMAGE DISPLAY
+   No Cropping & Controlled Size
+========================================= */
+
+img {
+    max-width: 100%;
+    max-width: min(100%, 1000px);
+    max-height: 560px;
+
+    height: auto !important;
+    aspect-ratio: auto !important;
+
+    object-fit: contain !important;
+    object-position: center center;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* SMARTPHONE */
+
+@media (max-width: 768px) {
+    img {
+        max-width: 100%;
+        max-height: 65vh;
+    }
+}
+
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+/* HERO */
+.contact-hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 65vh;
+    padding: 100px var(--page-gutter) 70px;
+    background: linear-gradient(
+        135deg,
+        #1D304A 0%,
+        var(--navy) 78%
+    );
+    color: var(--ivory);
+}
+
+.contact-hero-content {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.contact-hero h1 {
+    margin: 30px 0;
+    color: var(--ivory);
+    font-size: clamp(55px, 10vw, 125px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+/* CONTAINER */
+.contact-container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.contact-heading {
+    margin-bottom: 45px;
+    color: var(--ivory);
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+}
+
+/* INTRODUCTION */
+.contact-introduction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.contact-introduction-grid .contact-heading {
+    margin: 0;
+}
+
+.contact-text {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.contact-text p + p {
+    margin-top: 24px;
+}
+
+/* CATEGORY */
+.contact-category-list {
+    border-top: 1px solid var(--line-dark);
+}
+
+.contact-category-item {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    align-items: center;
+    gap: 25px;
+    padding: 27px 0;
+    border-bottom: 1px solid var(--line-dark);
+}
+
+.contact-category-item > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.contact-category-item h3 {
+    margin-bottom: 7px;
+    color: var(--ivory);
+    font-size: 21px;
+}
+
+.contact-category-item p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* CONTACT DETAILS */
+.contact-details-content {
+    max-width: 780px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.contact-email {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 22px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
+    font-size: clamp(17px, 2.3vw, 25px);
+    overflow-wrap: anywhere;
+}
+
+.contact-email:hover,
+.contact-instagram a:hover {
+    color: var(--gold);
+}
+
+.contact-instagram {
+    margin: 48px 0 28px;
+}
+
+.contact-instagram p {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+}
+
+.contact-instagram a {
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+    color: var(--ivory);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.contact-note {
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CONTACT FOOTER */
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.footer-logo {
+    color: var(--ivory);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.footer-inner > p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    margin-top: 8px;
+}
+
+.footer-links a {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-inner small {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* INSTAGRAM LINK */
+
+.contact-instagram .instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ivory);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-instagram .instagram-link svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.contact-instagram .instagram-link:hover {
+    color: var(--gold);
+}
+
+/* =================================
+   CONTACT INSTAGRAM ICON
+================================= */
+
+.contact-instagram .contact-instagram-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    width: auto;
+    height: auto;
+
+    padding: 0 0 8px;
+
+    border-bottom: 1px solid var(--gold);
+
+    color: var(--ivory);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-instagram .contact-instagram-link svg {
+    display: block;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+}
+
+.contact-instagram .contact-instagram-link:hover {
+    color: var(--gold);
+    opacity: 1;
+}
+
+/* =================================
+   LINK HOVER EFFECT
+================================= */
+
+a {
+    transition: color 0.3s ease;
+}
+
+a:not(.button):not(.footer-home-link):hover {
+    color: var(--gold);
+    cursor: pointer;
+}
+
+/* キーボード操作時 */
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
 }
