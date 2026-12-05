@@ -222,6 +222,50 @@ a {
     line-height: 1.4;
 }
 
+/* HEADER INSTAGRAM BUTTON */
+
+.header-instagram-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    margin-left: auto;
+    margin-right: 12px;
+
+    color: var(--ivory);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    transition: all 0.3s ease;
+}
+
+.header-instagram-link svg {
+    width: 21px;
+    height: 21px;
+}
+
+.header-instagram-link:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .header-instagram-link {
+        width: 38px;
+        height: 38px;
+        margin-right: 10px;
+    }
+
+    .header-instagram-link svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
 /* ---------------------------------------------------------
    4. COMMON HERO AND PAGE HEADINGS
    --------------------------------------------------------- */
