@@ -29,6 +29,20 @@
 
     /* Effects */
     --transition: 0.3s ease;
+
+    /* Typography: change these values to update every page */
+    --font-family-base: "Bahnschrift", "Arial", "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    --font-size-main-title: clamp(35px, 8vw, 65px);
+    --font-size-section-title: clamp(30px, 5.4vw, 75px);
+    --font-size-feature-heading: clamp(25px, 4vw, 45px);
+    --font-size-subheading: clamp(17px, 2vw, 27px);
+    --font-size-body: clamp(15px, 1vw, 25px);
+    --font-size-label: clamp(9px, 0.9vw, 12px);
+    --line-height-heading: 1.15;
+    --line-height-body: 2;
+    --letter-spacing-heading: -0.04em;
+    --font-weight-heading: 600;
+
 }
 
 /* ---------------------------------------------------------
@@ -47,7 +61,7 @@ html {
 body {
     background: var(--navy);
     color: var(--ivory);
-    font-family: "Noto Sans JP", sans-serif;
+    font-family: var(--font-family-base);
     line-height: 1.8;
 }
 
@@ -82,6 +96,53 @@ a {
     width: 100%;
     max-width: var(--content-width);
     margin: 0 auto;
+}
+
+/*   HEADER LOGO IMAGE */
+
+.header .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+}
+
+/* ロゴ画像 */
+.header .header-logo-image {
+    display: block;
+
+    width: 46px !important;
+    height: 46px !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+
+    flex-shrink: 0;
+    margin: 0 !important;
+}
+
+/* HMP文字 */
+.header .header-logo-text {
+    color: var(--ivory);
+    font: inherit;
+    line-height: 1;
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+
+    .header .header-logo {
+        gap: 9px;
+    }
+
+    .header .header-logo-image {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
 }
 
 /* ---------------------------------------------------------
@@ -291,7 +352,7 @@ a {
 .hero h1 {
     margin: 30px 0;
     color: var(--ivory);
-    font-size: clamp(55px, 9vw, 110px);
+    font-size: clamp(35px, 9vw, 85px);
     line-height: 1;
     letter-spacing: -5px;
 }
@@ -380,7 +441,7 @@ a {
     border: 1px solid var(--gold);
     background: var(--gold);
     color: var(--navy);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 2px;
     margin-top: 30px;
     transition: background var(--transition), color var(--transition), border-color var(--transition);
@@ -2384,7 +2445,7 @@ a:focus-visible {
 }
 
 .news-article-hero h1 {
-    font-size: clamp(30px, 5vw, 64px);
+    font-size: clamp(30px, 5vw, 60px);
     line-height: 1.4;
     color: var(--ivory);
 }
@@ -2447,90 +2508,115 @@ a:focus-visible {
 }
 
 
-/* =================================
-   NEWS ARTICLE PAGE
-================================= */
+/* =========================================================
+   17. GLOBAL TYPOGRAPHY SYSTEM
+   Change the typography variables in :root near the top.
+   These rules keep heading and body scales consistent by role.
+   ========================================================= */
 
-.news-article-hero {
-    min-height: 48vh;
-    display: flex;
-    align-items: flex-end;
-    padding: 100px 8% 65px;
-    background: linear-gradient(
-        135deg,
-        #1D304A,
-        #0B1424
-    );
-    color: #F4F1E8;
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
 }
 
-.news-article-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.news-article-hero time {
-    display: block;
-    margin-bottom: 20px;
-    color: #A5B1C2;
-    font-size: 13px;
-}
-
+/* Main page titles */
+.hero h1,
+.page-hero h1,
+.concert-page-hero h1,
+.join-page-hero h1,
+.activity-page-hero h1,
+.ticket-page-hero h1,
+.news-page-hero h1,
+.contact-hero h1,
 .news-article-hero h1 {
-    color: #F4F1E8;
-    font-size: clamp(32px, 5vw, 64px);
-    line-height: 1.4;
+    font-size: var(--font-size-main-title);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-heading);
 }
 
-.news-article-body {
-    padding: 90px 8%;
-    background: #14243A;
-    color: #F4F1E8;
+/* Section headings */
+.section-title,
+.section-heading,
+.concert-heading,
+.join-heading,
+.activity-heading,
+.ticket-heading,
+.news-heading,
+.contact-heading,
+.about-bottom h2 {
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
 }
 
-.news-article-content {
-    max-width: 850px;
-    margin: 0 auto;
+/* Larger feature subheadings */
+.about-content h3,
+.concert-title-area h3,
+.activity-days-text h3,
+.ticket-event-info h3 {
+    font-size: var(--font-size-feature-heading);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.25;
 }
 
-.news-article-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 560px;
-    object-fit: contain;
-    margin: 0 auto 45px;
+/* Standard subheadings */
+.concert-info h3,
+.activity-item h3,
+.program-item h3,
+.past-concert-info h3,
+.condition-item h3,
+.join-step h3,
+.activity-photo-caption h3,
+.ticket-price-item h3,
+.purchase-step h3,
+.ticket-note-item h3,
+.news-item-content h3,
+.news-category-card h3,
+.contact-category-item h3 {
+    font-size: var(--font-size-subheading);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.35;
 }
 
-.news-article-content p {
-    margin-bottom: 25px;
-    color: #D7DEE8;
-    font-size: 15px;
-    line-height: 2.3;
+/* Main reading text: paragraph groups, not labels or metadata */
+.about-content p,
+.about-text,
+.about-text p,
+.philosophy-content p,
+.about-bottom p,
+.concert-description,
+.concert-bottom > p:not(.section-label),
+.join-message-text,
+.join-description,
+.condition-item p,
+.join-section p,
+.activity-intro-content,
+.activity-item p,
+.activity-days-text p,
+.activity-bottom > p:not(.section-label),
+.activity-photo-caption p,
+.ticket-purchase-content,
+.ticket-buy-description,
+.ticket-note-item p,
+.ticket-bottom > p:not(.section-label),
+.news-item-content > p,
+.news-bottom > p:not(.section-label),
+.news-article-content p,
+.contact-text,
+.contact-text p,
+.contact-details-content,
+.contact-category-item p {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
 }
 
-.news-article-back {
-    display: inline-block;
-    margin-top: 40px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #C5A46D;
-    color: #F4F1E8;
-    font-size: 12px;
-    letter-spacing: 0.12em;
+/* Small section labels */
+.eyebrow,
+.section-number,
+.page-hero-label,
+.section-label {
+    font-size: var(--font-size-label);
 }
 
-.news-article-back:hover {
-    color: #C5A46D;
-}
-
-@media (max-width: 768px) {
-    .news-article-hero {
-        min-height: 40vh;
-        padding: 100px 6% 50px;
-    }
-
-    .news-article-body {
-        padding: 60px 6%;
-    }
-}
