@@ -134,7 +134,7 @@ a {
 /* スマートフォン */
 @media (max-width: 768px) {
 
-    .header .header-logo {
+    .header .header-logo .logo{
         gap: 9px;
     }
 
