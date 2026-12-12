@@ -44,7 +44,7 @@
     }
 
     .navigation-inner a {
-        color: #F4F1E8;
+        color: #101010;
         font-size: clamp(25px, 7vw, 38px);
         letter-spacing: 0.08em;
     }
